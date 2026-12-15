@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bermudan-highdim"
+version = "0.0.0"
+description = "Bermudan options in high dimensions: Longstaff-Schwartz vs. Deep Optimal Stopping, Andersen-Broadie upper bounds"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Faton Gjyliqi" }]
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+dos = ["torch>=2.2"]
+plots = ["matplotlib>=3.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -m 'not slow'"
+markers = [
+    "slow: excluded from the default run and from CI (pytest -m slow); paper-budget runs (about 16 min) and repetitions of a check that stays in CI (seconds; pytest -m slow -k 'not paper_budget')",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+ignore = ["E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["N802", "N803"]

@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      # DOS (PyTorch) and the figure test (matplotlib) only on one version:
+      # tests/test_dos.py and the plot test are skipped where they are missing.
+      # CPU wheel, so that no CUDA libraries are downloaded.
+      - if: matrix.python-version == '3.12'
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev,dos,plots]"
+          python -c "import torch, matplotlib; print('torch', torch.__version__, 'matplotlib', matplotlib.__version__)"
+      - run: ruff check .
+      - run: pytest -rs

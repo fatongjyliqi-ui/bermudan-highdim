@@ -1,0 +1,23 @@
+name: slow tests
+
+# Weekly run of the tests marked slow (paper-budget DOS runs and the repetitions
+# that were taken out of the per-push CI for time), plus manual runs.
+on:
+  schedule:
+    - cron: "0 3 * * 1" # Mondays 03:00 UTC
+  workflow_dispatch:
+
+jobs:
+  slow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev,dos]"
+      - run: pytest -m slow -rs --durations=20
