@@ -13,19 +13,22 @@ symmetric and asymmetric max-call benchmarks, up to d = 100 assets.
   bounds from the Andersen-Broadie dual. Differences are paired, over 5
   seeds.
 - **Result.** DOS leads at d ≤ 5, by up to 0.13 % of the price in the
-  symmetric model. In the asymmetric model it leads up to d = 20, by up to
-  0.51 %. At d = 50 and 100, regressions with 12-18 basis functions that
-  encode the payoff's structure are ahead:
-  - symmetric: by 0.43 (0.51 % of the price) at d = 100;
-  - asymmetric: by 0.73 (0.24 %), against the better of two DOS layouts.
+  symmetric model. In the asymmetric model it leads up to d = 10 with the
+  default layout D1 and up to d = 20 with layout D2, by up to 0.51 %. At
+  d = 50 and 100, regressions with 12-18 basis functions that encode the
+  payoff's structure are ahead:
+  - symmetric: by 0.43 (0.51 % of the price) at d = 100, against D1 (D2 was
+    not run there; at d = 20 and 50 the regression beats both layouts);
+  - asymmetric: by 0.73 (0.24 %) at d = 100, against the better of two DOS
+    layouts.
 - **Bounds and cost.** The duality gaps of the structured regressions fall
-  to 0.08-0.21 %. Their lower bounds also lie above BCJ's published DOS
-  lower bounds. LSM needs about 50 times fewer training paths per exercise
-  date.
+  to 0.08-0.21 %. From d = 20 (symmetric) and d = 50 (asymmetric) on, their
+  lower bounds also lie above BCJ's published DOS lower bounds. LSM needs
+  about 50 times fewer training paths per exercise date.
 - **Limit.** The generic polynomial basis becomes infeasible beyond
   d ≈ 20 with our path counts. The result is therefore "structured
-  regression beats DOS at d ≥ 50 on these max-calls", not "regression beats
-  neural networks".
+  regression beats DOS at d ≥ 50 on these max-calls" (in the symmetric
+  model already from d = 20 on), not "regression beats neural networks".
 
 ## 1. Problem
 
@@ -84,7 +87,7 @@ values: [`docs/benchmarks.md`](docs/benchmarks.md).
 |-------|-----------|--------|-----|---------|-----------------|---|------------------------|
 | (a) polynomial | all monomials of degree ≤ 2 in x | – | – | – | – | – | 231 / 1,326 / 5,151 |
 | (b) compact | 1, x₍₁₎, …, x₍d₎, g/K, mean(x) | ✓ | ✓ | ✓ | – | – | 23 / 53 / 103 |
-| (c) sorted polynomial | monomials of degree ≤ 3 in x₍₁₎, x₍₂₎, g, g² | ✓ | ✓ | ✓ | ✓ | – | 12 / 12 / 12 |
+| (c) sorted polynomial | monomials of degree ≤ 3 in x₍₁₎, x₍₂₎, plus g and g² | ✓ | ✓ | ✓ | ✓ | – | 12 / 12 / 12 |
 | L3 | (c) and σ of the top two assets, σ·x | ✓ | ✓ | ✓ | ✓ | ✓ | 18 / 18 / 18 |
 | DOS input | (x, g) into a network | ✓ | via g | – | – | – | 5,281 / 13,321 / 34,721 parameters per date (D1) |
 
@@ -116,9 +119,12 @@ values: [`docs/benchmarks.md`](docs/benchmarks.md).
 
 ### 2.4 Protocol
 
-- Hypotheses and decision rules were written into
-  [`docs/preregistration.md`](docs/preregistration.md) before each run. Where a rule was
-  changed, the change and a new prediction are recorded before the run.
+- Hypotheses and decision rules were written down, with their date, before
+  each run and are collected in
+  [`docs/preregistration.md`](docs/preregistration.md). This repository was
+  published after the runs, so its git history does not timestamp them.
+  Where a rule was changed, the change and a new prediction are recorded
+  before the run.
 - Distances are given in % of the reference price: BCJ's point estimate, or
   the lattice value 13.902 for d = 2 symmetric. The 95 % intervals over seeds
   use t quantiles.
@@ -138,7 +144,7 @@ values: [`docs/benchmarks.md`](docs/benchmarks.md).
     Owen's T;
   - the put with two exercise dates (formula from the author's bachelor
     thesis), against which LSM recovers the critical price S* = 91.60.
-- **Tests.** 154 tests in the default run, plus 13 slow ones. Every numerical
+- **Tests.** 155 tests in the default run, plus 13 slow ones. Every numerical
   method is tested against a hand-computed or literature value. → `tests/`
 - **Finding while checking the literature.** The finite-difference value
   4.478 in LS Table 1, often read as the American put price, is the
@@ -173,14 +179,14 @@ Symmetric: D1 falls behind from d = 10 on. Asymmetric: with D1 the lead
 changes between d = 10 and 20, with D2 between d = 20 and 50.*
 
 - **Against (b)** (symmetric): DOS leads up to d = 10, is level at d = 20
-  and behind at d = 50 and 100 (−0.30 / −0.33 %).
+  and behind at d = 50 and 100 (−0.30 / −0.34 %).
 - **(c) and BCJ.** From d = 20 on, L(c) lies above BCJ's published DOS lower
   bound (+0.13 / +0.27 / +0.35, 9-18 SE) and below their upper bound. Our D1
   is 0.04-0.11 below BCJ's L̂ at d ≥ 10, so the shortfall is not explained by
   our DOS implementation.
 - **The generic basis (a)** was run only up to d = 20.
   - There it is 0.044 / 0.214 / 0.335 / 0.547 below the best rule
-    (0.32 / 0.82 / 0.87 / 1.06 %), and the worst rule at d = 10 and 20.
+    (0.31 / 0.82 / 0.88 / 1.06 %), and the worst rule at d = 10 and 20.
   - At d = 50 it has 1,326 functions: the design matrix of 5·10⁵ training
     paths takes 5.3 GB and one dual block of 2·10⁶ inner states 21 GB, beyond
     the 16 GB machine.
@@ -204,10 +210,11 @@ notes M5.12.
   D2 there (−0.108, −0.612).
 - **The layout matters far more here** than in the symmetric case. D2 − D1 is
   +0.67 at d = 50 and +1.04 at d = 100, against +0.04-0.06 in the symmetric
-  case. D2 matches BCJ's L̂ within 1.5 SE at every d; D1 does not.
+  case. D2 matches BCJ's L̂ within about 1.5 SE at every d (at most
+  1.54 SE, at d = 50); D1 does not.
 - **Against (b):** D2 leads at d = 50 (+0.477, 5 of 5 seeds), and at d = 100
   there is no clear order (+0.068, 1.2 seed-se).
-- **Against BCJ:** L3 lies above BCJ's L̂ at d = 50 and 100 (+0.41, +0.74) and
+- **Against BCJ:** L3 lies above BCJ's L̂ at d = 50 and 100 (+0.40, +0.74) and
   below their Û.
 
 ### 4.3 How tight are the bounds?
@@ -219,7 +226,7 @@ notes M5.12.
 
 *Figure 2. Relative gap (U − L)/L against d, log scale. The gap of the
 structured regressions shrinks with d. The DOS gap grows to 0.5-0.9 % (D1)
-and 0.5 % (D2). The best rule stays below 1 % at every d in both models.*
+and 0.5-0.6 % (D2). The best rule stays below 1 % at every d in both models.*
 
 - **What the gap contains.** It is an upper bound on the sub-optimality of
   each rule, plus the inner-simulation bias of 1000 inner paths.
@@ -355,7 +362,7 @@ understand yet.
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,dos,plots]"
-pytest                      # 154 tests, about 30 s; pytest -m slow for 13 more
+pytest                      # 155 tests, about 30 s; pytest -m slow for 13 more
 python tools/make_figures.py   # figures from results/*.jsonl
 ```
 
@@ -374,17 +381,25 @@ a factor of 2.
 | A | asymmetric, d = 2-100 | `m5_asym.jsonl` | 8-69 min |
 | A2 | D2 at d = 50, 100, asymmetric | `m5_asym_d2.jsonl` | 35-63 min (6.6 h in all) |
 
-Example (block A as run):
+Example (block A). Tasks already in `--out` are skipped, so write to a new file:
 
 ```bash
-python tools/m5_runs.py run --blocks A --dims 2 5 10 20 50 --seeds 5 --jobs 4 --heavy 1 --out results/m5_asym.jsonl
+mkdir -p results/rerun
+python tools/m5_runs.py run --blocks A --dims 2 5 10 20 50 --seeds 5 --jobs 4 --heavy 1 --out results/rerun/m5_asym.jsonl
 ```
 
-- **Memory.** d = 100 needs about 12 GB per process: run it with `--jobs 1`.
+- **Compute.** All result files together took about 76 task-hours (Apple M4,
+  16 GB). d = 100 needs about 12 GB per process: run it with `--jobs 1`.
   `--heavy 1` lets one task at a time hold its memory-heavy phase.
+- **Linux.** Install the CPU build of PyTorch first, as the CI does:
+  `pip install torch --index-url https://download.pytorch.org/whl/cpu`.
+- **Versions.** The runs used the versions in `requirements-lock.txt`.
 - **Long runs.** Start them from a frozen copy:
-  `git archive HEAD src tools | tar -x -C .run/<commit>`, then
-  `PYTHONPATH=.run/<commit>/src`. Workers re-import the script.
+  `mkdir -p .run/<commit> && git archive HEAD src tools | tar -x -C .run/<commit>`,
+  then `PYTHONPATH=.run/<commit>/src`. Workers re-import the script.
+- **Other result files.** The commands for `m5_probe.jsonl` and blocks R and
+  L3 are in the docstring of `tools/m5_runs.py`; `dos_depth.jsonl` comes from
+  `tools/dos_depth_runs.py`. Field names: `results/README.md`.
 - **Random numbers.** They come from fixed streams. Results are reproducible
   bit for bit on one machine and torch version.
 
@@ -392,7 +407,16 @@ python tools/m5_runs.py run --blocks A --dims 2 5 10 20 50 --seeds 5 --jobs 4 --
 stream convention).
 
 
-## 10. References
+## 10. About this repository
+
+I developed the project locally and published it on 15 December 2026 as a
+few commits grouped by topic.
+
+I wrote the code, the tests and the experiment scripts myself and ran all
+experiments. I used AI assistants to review the code and the text. All results in
+sections 4-6 come from the files in `results/`.
+
+## 11. References
 
 - Andersen, L., Broadie, M. (2004). Primal-dual simulation algorithm for
   pricing multidimensional American options. *Management Science* 50(9),

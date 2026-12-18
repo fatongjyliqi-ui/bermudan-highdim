@@ -1239,7 +1239,7 @@ seeds, seed-se):
 
 | d | DOS − (a) | DOS − (b) | DOS − (c) | sign of DOS − (c) per seed |
 |---|-----------|-----------|-----------|----------------------------|
-| 2 | +0.044 (0.001) [+0.32 %] | +0.202 (0.002) [+1.45 %] | +0.012 (0.0004) [+0.09 %] | + in 5 of 5 (per-seed SE ≈ 0.003) |
+| 2 | +0.044 (0.001) [+0.31 %] | +0.202 (0.002) [+1.45 %] | +0.012 (0.0004) [+0.09 %] | + in 5 of 5 (per-seed SE ≈ 0.003) |
 | 5 | +0.214 (0.003) [+0.82 %] | +0.272 (0.004) [+1.04 %] | +0.035 (0.002) [+0.13 %] | + in 5 of 5 (≈ 0.006) |
 | 10 | +0.320 (0.006) [+0.83 %] | +0.204 (0.003) [+0.53 %] | −0.015 (0.004) [−0.04 %] | − in 5 of 5 (≈ 0.0075) |
 
@@ -1593,7 +1593,7 @@ with our seed-se. Consequences:
 | DOS − (c) | +0.012 | +0.035 | −0.015 | −0.192 | −0.380 | −0.428 |
 | [% of price] | +0.09 % | +0.13 % | −0.04 % | −0.37 % | −0.54 % | −0.51 % |
 | DOS − (b) | +0.202 | +0.271 | +0.204 | +0.007 | −0.209 | −0.280 |
-| [% of price] | +1.45 % | +1.04 % | +0.53 % | +0.01 % | −0.30 % | −0.33 % |
+| [% of price] | +1.45 % | +1.04 % | +0.53 % | +0.01 % | −0.30 % | −0.34 % |
 
 **Hypotheses after batch 3:**
 
@@ -1931,7 +1931,7 @@ Reading rule as for D2 − L3:
   layouts at d = 50 and 100.
 - The crossover lies between d = 20 and 50 for D2, and between 10 and 20 for
   D1.
-- D2 agrees with BCJ's L̂ at every asymmetric d to within 1.5 SE (−0.008 /
+- D2 agrees with BCJ's L̂ at every asymmetric d to within about 1.5 SE (−0.008 /
   −0.020 / −0.054 / +0.085 / +0.171 / +0.011). D1 does not (−0.17 % to
   −0.34 %). In the asymmetric case D2 is the layout that reproduces BCJ's
   DOS; there D1 is a weak default.

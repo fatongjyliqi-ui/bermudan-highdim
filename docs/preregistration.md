@@ -1,8 +1,10 @@
 # Pre-registered hypotheses and decision rules
 
 Each entry below was written before the run it refers to, on the date in its
-heading; the entries were collected here from the project journal. Results and
-their reading against these entries are in `docs/notes.md` (M4.5, M5).
+heading, in my project journal. The entries were collected here when the
+repository was published on 15 December 2026, so the git history does not
+timestamp them. Results and their reading against these entries are in
+`docs/notes.md` (M4.5, M5).
 "Prototype" refers to an earlier implementation of the same methods whose
 stored runs served as prior information.
 

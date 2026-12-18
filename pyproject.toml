@@ -1,15 +1,16 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "bermudan-highdim"
-version = "0.0.0"
+version = "1.0.0"
 description = "Bermudan options in high dimensions: Longstaff-Schwartz vs. Deep Optimal Stopping, Andersen-Broadie upper bounds"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Faton Gjyliqi" }]
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
     "numpy>=1.26",
     "scipy>=1.11",
@@ -19,6 +20,9 @@ dependencies = [
 dev = ["pytest>=8", "ruff>=0.5"]
 dos = ["torch>=2.2"]
 plots = ["matplotlib>=3.8"]
+
+[project.urls]
+Repository = "https://github.com/fatongjyliqi-ui/bermudan-highdim"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -38,6 +42,3 @@ src = ["src", "tests"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "NPY"]
 ignore = ["E741"]
-
-[tool.ruff.lint.per-file-ignores]
-"tests/*" = ["N802", "N803"]

@@ -19,10 +19,11 @@ The stepping is exact in distribution: there is no time-discretization error.
 
 Random streams
 --------------
-``seed`` may be an int or a ``numpy.random.SeedSequence``. A pricing run needs four
+``seed`` may be an int or a ``numpy.random.SeedSequence``. A pricing run needs five
 mutually independent sources of randomness: training paths, evaluation paths (lower
-bound), outer paths and inner paths (dual). Deriving them by hand ("seed + 1000") works
-only as long as nobody passes the same integer twice. A sixth source, validation paths,
+bound), outer paths and inner paths (dual), and the network initialization of DOS.
+Deriving them by hand ("seed + 1000") works only as long as nobody passes the same
+integer twice. A sixth source, validation paths,
 is needed when several fitted rules compete: the choice between them is a training
 decision and must not use the evaluation paths. ``stream(seed, role, *index)``
 derives them from ONE user seed with fixed roles:

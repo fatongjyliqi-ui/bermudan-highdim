@@ -230,3 +230,9 @@ results/*.running/
 
 # frozen code snapshots for long runs (tools/m5_runs.py may change meanwhile)
 .run/
+
+# run logs of the result files are kept
+!results/*.log
+
+# reruns (README, section 9)
+results/rerun/

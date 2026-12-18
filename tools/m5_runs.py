@@ -205,6 +205,21 @@ def _validation(row: dict, rules: dict, simulate, payoff, seed: int):
             )
 
 
+def chosen_basis(row: dict, z: float = 2.0) -> str:
+    """Basis chosen by the paired validation rule (docs/notes.md, M5.6): the smallest LSM
+    basis whose validation value lies within ``z`` paired SE of the best basis."""
+    d, best = row["d"], row["valid_best_lsm"]
+    size = {"lsm_a": math.comb(d + 2, 2), "lsm_b": d + 3, "lsm_c": 12, "lsm_l3": 18}
+    prefix = f"valid_diff_{best}_"
+    close = [best] + [
+        key[len(prefix):]
+        for key in row
+        if key.startswith(prefix)
+        and row[key] < z * row["valid_diff_se_" + key[len("valid_diff_"):]]
+    ]
+    return min(close, key=size.__getitem__)
+
+
 def _gap(row: dict, name: str, rule, params, payoff, seed: int, n_inner: int = N_INNER):
     from bermudan.dual import dual_estimate
 

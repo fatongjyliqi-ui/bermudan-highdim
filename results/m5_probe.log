@@ -1,0 +1,8 @@
+5 tasks
+{"block": "probe", "d": 2, "t_total": 26.643197774887085}
+{"block": "probe", "d": 5, "t_total": 40.755266189575195}
+{"block": "probe", "d": 10, "t_total": 69.20864987373352}
+{"block": "probe", "d": 20, "t_total": 134.8171272277832}
+{"block": "probe", "d": 50, "t_total": 162.46872806549072}
+1 tasks
+{"block": "probe", "d": 100, "t_total": 242.8032112121582}
