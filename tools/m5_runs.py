@@ -52,7 +52,9 @@ INNER_BIAS_N = (250, 1000, 4000)
 POLY_MAX_D = 20  # basis (a) only up to this dimension (docs/notes.md, M5, section 0)
 # block A also fits DOS with batch_norm_io up to this d (docs/preregistration.md, 2026-11-25)
 A_BNIO_MAX_D = 20
-INNER_DIR = Path("results/m5_inner")
+# per-path gaps of the inner-bias runs go next to the --out file (main() passes the
+# directory to the spawned workers through M5_INNER_DIR)
+INNER_DIR = Path(os.environ.get("M5_INNER_DIR", "results/m5_inner"))
 DOS_EXTRA: dict = {}  # extra DOSConfig fields (only used by the smoke test)
 W_STEPS, W_TRAIN = (300, 1000), (50_000, 200_000, 1_000_000)
 R_TRAIN, R_EVAL_SAMPLES, R_EVAL = 200_000, 10, 500_000
@@ -652,6 +654,8 @@ def main() -> int:
         help="at most this many tasks in a memory-heavy phase at once (0: no limit)",
     )
     args = parser.parse_args()
+    if not os.environ.get("M5_SMOKE"):
+        os.environ["M5_INNER_DIR"] = str(args.out.parent / "m5_inner")
 
     done = set()
     if args.out.exists():

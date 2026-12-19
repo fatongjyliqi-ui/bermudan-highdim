@@ -2,10 +2,10 @@ cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
 type: software
 title: "Bermudan max-calls in high dimension: Longstaff-Schwartz vs. Deep Optimal Stopping"
-version: 1.0.0
+version: 1.0.1
 authors:
   - family-names: Gjyliqi
     given-names: Faton
 repository-code: "https://github.com/fatongjyliqi-ui/bermudan-highdim"
 license: MIT
-date-released: 2026-12-18
+date-released: 2026-12-19

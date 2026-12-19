@@ -12,9 +12,10 @@ symmetric and asymmetric max-call benchmarks, up to d = 100 assets.
   path evaluates it on common paths: lower bounds on fresh paths, upper
   bounds from the Andersen-Broadie dual. Differences are paired, over 5
   seeds.
-- **Result.** DOS leads at d ≤ 5, by up to 0.13 % of the price in the
-  symmetric model. In the asymmetric model it leads up to d = 10 with the
-  default layout D1 and up to d = 20 with layout D2, by up to 0.51 %. At
+- **Result.** DOS (layout D1) leads at d ≤ 5, by up to 0.14 % of the price in
+  the symmetric model; at d = 10 the order there depends on the layout (D2 was
+  not run, section 7). In the asymmetric model it leads up to d = 10 with the
+  default layout D1 and up to d = 20 with layout D2, by up to 0.50 %. At
   d = 50 and 100, regressions with 12-18 basis functions that encode the
   payoff's structure are ahead:
   - symmetric: by 0.43 (0.51 % of the price) at d = 100, against D1 (D2 was
@@ -87,14 +88,15 @@ values: [`docs/benchmarks.md`](docs/benchmarks.md).
 |-------|-----------|--------|-----|---------|-----------------|---|------------------------|
 | (a) polynomial | all monomials of degree ≤ 2 in x | – | – | – | – | – | 231 / 1,326 / 5,151 |
 | (b) compact | 1, x₍₁₎, …, x₍d₎, g/K, mean(x) | ✓ | ✓ | ✓ | – | – | 23 / 53 / 103 |
-| (c) sorted polynomial | monomials of degree ≤ 3 in x₍₁₎, x₍₂₎, plus g and g² | ✓ | ✓ | ✓ | ✓ | – | 12 / 12 / 12 |
+| (c) sorted polynomial | monomials of degree ≤ 3 in x₍₁₎, x₍₂₎, plus g/K and (g/K)² | ✓ | ✓ | ✓ | ✓ | – | 12 / 12 / 12 |
 | L3 | (c) and σ of the top two assets, σ·x | ✓ | ✓ | ✓ | ✓ | ✓ | 18 / 18 / 18 |
 | DOS input | (x, g) into a network | ✓ | via g | – | – | – | 5,281 / 13,321 / 34,721 parameters per date (D1) |
 
 - Only (a) is generic.
 - (b) is small and linear, but it knows the payoff and the order statistics.
 - The basis per d is chosen on separate validation paths before evaluation
-  (paired rule, fixed in advance).
+  (paired rule; fixed in advance for d ≥ 20, for d ≤ 10 only after the
+  evaluation results were visible, section 8).
 
 → notes M2.2, M2.4, M5.0; `src/bermudan/lsm.py`.
 
@@ -112,8 +114,8 @@ values: [`docs/benchmarks.md`](docs/benchmarks.md).
   - **D2**: additionally on the input and the output logit.
 
   In evaluation mode both are networks of BCJ's form (8). The headline uses
-  D1, as fixed before the runs. Every claim about "DOS" is checked against
-  D2 as well.
+  D1, as fixed before the runs. Claims about "DOS" are checked against D2
+  where D2 was run: asymmetric at every d, symmetric at d = 20 and 50.
 
 → notes M4.1-M4.3; `src/bermudan/dos.py`.
 
@@ -158,7 +160,7 @@ values: [`docs/benchmarks.md`](docs/benchmarks.md).
 | d | L DOS D1 | L LSM (c) | DOS − (c) [% of price] | (U − L)/L DOS | (U − L)/L (c) | BCJ L̂ / Û |
 |---|----------|-----------|------------------------|---------------|---------------|------------|
 | 2 | 13.906 | 13.893 | +0.012 [+0.09 %] | 0.17 % | 0.24 % | 13.895 / 13.903 |
-| 5 | 26.142 | 26.106 | +0.035 [+0.13 %] | 0.18 % | 0.30 % | 26.156 / 26.162 |
+| 5 | 26.142 | 26.106 | +0.035 [+0.14 %] | 0.18 % | 0.30 % | 26.156 / 26.162 |
 | 10 | 38.285 | 38.300 | −0.015 [−0.04 %] | 0.33 % | 0.27 % | 38.321 / 38.353 |
 | 20 | 51.506 | 51.699 | −0.192 [−0.37 %] | 0.58 % | 0.18 % | 51.571 / 51.765 |
 | 50 | 69.473 | 69.853 | −0.380 [−0.54 %] | 0.72 % | 0.10 % | 69.582 / 69.889 |
@@ -185,7 +187,7 @@ changes between d = 10 and 20, with D2 between d = 20 and 50.*
   is 0.04-0.11 below BCJ's L̂ at d ≥ 10, so the shortfall is not explained by
   our DOS implementation.
 - **The generic basis (a)** was run only up to d = 20.
-  - There it is 0.044 / 0.214 / 0.335 / 0.547 below the best rule
+  - There it is 0.044 / 0.214 / 0.335 / 0.546 below the best rule
     (0.31 / 0.82 / 0.88 / 1.06 %), and the worst rule at d = 10 and 20.
   - At d = 50 it has 1,326 functions: the design matrix of 5·10⁵ training
     paths takes 5.3 GB and one dual block of 2·10⁶ inner states 21 GB, beyond
@@ -196,7 +198,7 @@ changes between d = 10 and 20, with D2 between d = 20 and 50.*
 | d | L D1 | L D2 | L LSM L3 | D2 − L3 [%] | D1 − L3 [%] | (U − L)/L D2 | (U − L)/L L3 | BCJ L̂ / Û |
 |---|------|------|----------|-------------|-------------|--------------|--------------|------------|
 | 2 | 19.786 | 19.794 | 19.743 | +0.051 [+0.26 %] | +0.043 [+0.22 %] | 0.25 % | 0.57 % | 19.802 / 19.813 |
-| 5 | 37.947 | 37.956 | 37.764 | +0.192 [+0.51 %] | +0.183 [+0.48 %] | 0.21 % | 0.76 % | 37.976 / 37.995 |
+| 5 | 37.947 | 37.956 | 37.764 | +0.192 [+0.50 %] | +0.183 [+0.48 %] | 0.21 % | 0.76 % | 37.976 / 37.995 |
 | 10 | 104.462 | 104.638 | 104.229 | +0.409 [+0.39 %] | +0.233 [+0.22 %] | 0.30 % | 0.70 % | 104.692 / 104.791 |
 | 20 | 149.336 | 149.672 | 149.579 | +0.093 [+0.06 %] | −0.243 [−0.16 %] | 0.35 % | 0.48 % | 149.587 / 149.970 |
 | 50 | 226.885 | 227.557 | 227.791 | −0.234 [−0.10 %] | −0.906 [−0.40 %] | 0.39 % | 0.28 % | 227.386 / 228.386 |
@@ -211,7 +213,7 @@ notes M5.12.
 - **The layout matters far more here** than in the symmetric case. D2 − D1 is
   +0.67 at d = 50 and +1.04 at d = 100, against +0.04-0.06 in the symmetric
   case. D2 matches BCJ's L̂ within about 1.5 SE at every d (at most
-  1.54 SE, at d = 50); D1 does not.
+  1.55 SE, at d = 50); D1 only at d ≤ 5.
 - **Against (b):** D2 leads at d = 50 (+0.477, 5 of 5 seeds), and at d = 100
   there is no clear order (+0.068, 1.2 seed-se).
 - **Against BCJ:** L3 lies above BCJ's L̂ at d = 50 and 100 (+0.40, +0.74) and
@@ -292,7 +294,7 @@ L3 add at most 0.13. My guess is that near the maximum the assets have almost
 equal volatilities, so the problem is nearly symmetric again. The measurement
 agrees in direction; the mechanism is not tested.
 
-This does not make DOS the worse method. DOS leads at d ≤ 5 in both models,
+This does not make DOS the worse method. DOS (D1) leads at d ≤ 5 in both models,
 and with layout D2 up to d = 20 in the asymmetric one, using no structure
 beyond the payoff. At large d the comparison is a hand-built basis against a
 generic learner. The only generic regression basis, (a), needs 5,151 functions
@@ -318,6 +320,10 @@ understand yet.
     at d = 50.
   - **The inner bias in the asymmetric case.** It affects only U and the
     gaps; all "A beats B" statements rest on paired lower bounds.
+- **Symmetric d ≤ 10 with D1 only.** D2 was not run there. At d = 10 the
+  order depends on the layout: the prototype had DOS − (c) = −0.012 with D1
+  and +0.035 with D2 (paired, 10 seeds, notes M4.6). "D1 falls behind (c)
+  from d = 10 on" is therefore not a statement about DOS in general.
 - **Statistics.** 5 seeds per point; 3 for symmetric D2; one seed for the
   inner bias at d = 100.
 - **DOS not tuned.** No learning-rate or width search was done; only two
@@ -361,13 +367,27 @@ understand yet.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev,dos,plots]"
-pytest                      # 155 tests, about 30 s; pytest -m slow for 13 more
+pip install -e ".[dev,dos,plots]" -c requirements-lock.txt   # versions of the runs
+python -m pytest            # 155 tests, about 30 s; python -m pytest -m slow for 13 more
 python tools/make_figures.py   # figures from results/*.jsonl
 ```
 
-The experiments are run with `tools/m5_runs.py` (`M5_SMOKE=<dir>` runs every
-block with tiny sizes). Each block writes one JSON row per task, and the
+The lock file was written on macOS arm64 with Python 3.13.9; on Linux pip adds
+the CUDA build of torch (about 3 GB), CI uses the CPU index
+`https://download.pytorch.org/whl/cpu` instead.
+
+The experiments are run with `tools/m5_runs.py`. `M5_SMOKE=<dir>` runs every
+block with tiny sizes (about a minute):
+
+```bash
+mkdir -p /tmp/smoke && M5_SMOKE=/tmp/smoke python tools/m5_runs.py run --blocks R P F W L3 B N A A2 \
+  --dims 2 10 --seeds 2 --jobs 2 --heavy 1 --out /tmp/smoke/smoke.jsonl
+```
+
+Per-path gaps of the inner-bias runs (blocks P at d = 10 and B) are written
+to `m5_inner/` next to the `--out` file.
+
+Each block writes one JSON row per task, and the
 result files are in `results/`. Times are on one
 Apple M4 laptop with 4-8 tasks in parallel; they vary with the load by up to
 a factor of 2.
@@ -393,10 +413,20 @@ python tools/m5_runs.py run --blocks A --dims 2 5 10 20 50 --seeds 5 --jobs 4 --
   `--heavy 1` lets one task at a time hold its memory-heavy phase.
 - **Linux.** Install the CPU build of PyTorch first, as the CI does:
   `pip install torch --index-url https://download.pytorch.org/whl/cpu`.
-- **Versions.** The runs used the versions in `requirements-lock.txt`.
+- **Versions.** The numerical packages of the runs (numpy 2.5.5, scipy 1.18.1,
+  torch 2.15.0) are those in `requirements-lock.txt`. The file was frozen
+  later, so packages the runs do not use (e.g. fonttools) can be newer.
+- **Code version.** The result files were written between 24 and 27 November
+  by earlier versions of this code (frozen copies). The code was refactored
+  on 8 December (notes M5.0), and the batch-1 rows lack some fields
+  (`results/README.md`).
+  A rerun of block P (d = 2, seed 1) with the published code on Linux x86_64
+  reproduced every LSM value bit for bit; DOS differed by 0.0002 in L, as
+  expected on another platform and torch build.
 - **Long runs.** Start them from a frozen copy:
   `mkdir -p .run/<commit> && git archive HEAD src tools | tar -x -C .run/<commit>`,
-  then `PYTHONPATH=.run/<commit>/src`. Workers re-import the script.
+  then `PYTHONPATH=.run/<commit>/src python .run/<commit>/tools/m5_runs.py run …`.
+  Workers re-import that copy of the script.
 - **Other result files.** The commands for `m5_probe.jsonl` and blocks R and
   L3 are in the docstring of `tools/m5_runs.py`; `dos_depth.jsonl` comes from
   `tools/dos_depth_runs.py`. Field names: `results/README.md`.

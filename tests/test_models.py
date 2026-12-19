@@ -153,7 +153,7 @@ def test_asymmetric_volatilities_match_stulz():
 def test_stream_roles_are_fixed():
     # Role ids are positions in this tuple; reordering would silently change every result.
     assert STREAM_ROLES == ("train", "evaluation", "outer", "inner", "init", "validation")
-    assert stream(7, "validation", 2).spawn_key == (5, 2)  # added in v0.2, ids 0-4 unchanged
+    assert stream(7, "validation", 2).spawn_key == (5, 2)  # added later, ids 0-4 unchanged
     s = stream(7, "outer", 3, 4)
     assert s.entropy == 7 and s.spawn_key == (2, 3, 4)
     for bad in (-1, 1.5, True, "7"):

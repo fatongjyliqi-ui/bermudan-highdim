@@ -41,6 +41,13 @@ All values are time-0 prices. Times are in seconds.
 | `t_*`, `cpu_*` | Wall and CPU times |
 | `max_rss_gb`, `sleep_s`, `slept`, `t_wait_heavy` | Peak memory, whether the machine slept during the task, waiting time for a memory-heavy slot |
 
+Older rows have fewer fields, because the runner gained fields during the runs:
+the 15 block-P rows with d ≤ 10 (batch 1) have no `valid_best_lsm`,
+`valid_diff_*` or `t_wait_heavy` (the paired rule was fixed later, so
+`chosen_basis(row)` does not apply to them; notes M5.6 gives the paired SEs),
+8 of them also no `sleep_s`, `slept`, `t_start_wall` or `cpu_total`, and the
+rows of `m5_probe.jsonl` only times and, in one row, `max_rss_gb`.
+
 ## Compute
 
 About 76 task-hours in total (sum of `t_total`), run between 24 and 27

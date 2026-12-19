@@ -4,7 +4,7 @@ The contract between the modules. LSM and DOS both return a `StoppingRule`;
 `evaluate.py` and `dual.py` only ever see that object, which is what makes the
 comparison fair. Signatures, the meaning of `should_stop(0, s0)`, the stream
 roles, the order of the inner draws and `dual.MAX_STATES` have been fixed
-since the first version of the interface (v0.1); the only later change (v0.2) is additive: the stream role
+since the first version of the interface; the only later change is additive: the stream role
 `validation` = 5 for paths used to choose between fitted rules (values on
 validation paths are never reported as bounds), and `sigma` (like `s0` and
 `delta`) may be a vector of shape (d,) in `simulate_gbm` and in
