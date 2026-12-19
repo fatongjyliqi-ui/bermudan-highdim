@@ -944,7 +944,7 @@ U = L̂ + gap. LSM (c): sorted basis, 200,000 training paths (prototype's
   +0.034 (0.002) for d = 5, −0.012 (0.004) for d = 10 with the default and
   +0.035 (0.002) with `batch_norm_io`. The sign for d = 10 depends on one
   unspecified design choice, so "LSM beats DOS from d = 10 on" would be an
-  artefact. Differences are 0.03-0.13 % of the price; LSM needs about 2 s,
+  artefact (measured in M5.14: D2 − (c) = +0.038). Differences are 0.03-0.13 % of the price; LSM needs about 2 s,
   DOS 8-27 min on one CPU thread.
 
 ### 7. Validation (`tests/test_dos.py`)
@@ -2002,3 +2002,30 @@ with their reasons. Every statement in the write-up has to respect them.
     run).
   - A tuned DOS (learning rate, width); more than 5 seeds; GPU/float32
     timings.
+
+### 14. Block N at d = 10 (2026-12-19, `results/m5_followup.jsonl`)
+
+Pre-registered on 2026-12-19 before the run (`docs/preregistration.md`,
+committed before the start). Run with the published code (v1.0.1) and the
+versions of `requirements-lock.txt` on the M4: `--blocks N --dims 10
+--seeds 3 --jobs 3`, 12:11-12:34, 3 of 3 tasks, none slept (`sleep_s` ≤ 0),
+none lost, peak 2.2 GB.
+
+- **Reproduction:** the D1 refit reproduces `low_dos` and `gap_dos` of block P
+  bit for bit in all three seeds.
+- **Results** (seeds 1-3; mean, seed-se in parentheses):
+
+| d | L D2 | D2 − D1 (paired) | D2 − (c) | sign of D2 − (c) | (U − L)/L D2 |
+|---|------|------------------|----------|------------------|--------------|
+| 10 | 38.346 (0.008) | +0.050 (0.006) [+0.13 %] | +0.038 (0.0006) [+0.10 %] | + in 3 of 3 | 0.17 % |
+
+- **Prediction against measurement:** predicted D2 − D1 ≈ +0.04 to +0.05 and
+  D2 − (c) ≈ +0.03; measured +0.050 and +0.038.
+- **Reading rule:** D2 − (c) > 0 by 64 seed-se and in 3 of 3 seeds, so "D2
+  beats (c)" at d = 10.
+- **Against BCJ:** D2 is +0.025 above BCJ's L̂ = 38.321 (1.8 SE) and below
+  their Û = 38.353.
+- **Consequence for the write-up:** in the symmetric model the lead changes
+  between d = 5 and 10 with D1 and between d = 10 and 20 with D2 (D2 − (c) =
+  −0.151 at d = 20, section 11). "LSM beats DOS from d = 10 on" holds for D1
+  only, as notes M4.6 expected.

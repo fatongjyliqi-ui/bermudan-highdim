@@ -38,7 +38,9 @@ def test_figure_data_matches_notes():
     # at d = 20 (3 seeds); M5.12: D2 - L3 = -0.732 at d = 100 (price 302.765)
     assert sym["D1"][100][0] == pytest.approx(-0.428 / 83.584 * 100, abs=1e-3)
     assert sym["D2"][20][0] == pytest.approx(-0.151 / 51.668 * 100, abs=1e-3)
-    assert sym["D2"][20][2] == 3 and set(sym["D2"]) == {20, 50}
+    assert sym["D2"][20][2] == 3 and set(sym["D2"]) == {10, 20, 50}
+    # M5.14: D2 - (c) = +0.038 at d = 10 (3 seeds)
+    assert sym["D2"][10][0] == pytest.approx(0.038 / 38.337 * 100, abs=1e-3)
     assert asym["D2"][100][0] == pytest.approx(-0.732 / 302.765 * 100, abs=1e-3)
     assert set(asym["D1"]) == set(asym["D2"]) == set(mf.DIMS)
     # M5.9: relative gap of LSM (c) at d = 100 is 0.08 %

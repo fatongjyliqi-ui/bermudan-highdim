@@ -12,10 +12,10 @@ symmetric and asymmetric max-call benchmarks, up to d = 100 assets.
   path evaluates it on common paths: lower bounds on fresh paths, upper
   bounds from the Andersen-Broadie dual. Differences are paired, over 5
   seeds.
-- **Result.** DOS (layout D1) leads at d ≤ 5, by up to 0.14 % of the price in
-  the symmetric model; at d = 10 the order there depends on the layout (D2 was
-  not run, section 7). In the asymmetric model it leads up to d = 10 with the
-  default layout D1 and up to d = 20 with layout D2, by up to 0.50 %. At
+- **Result.** In the symmetric model DOS leads up to d = 5 with the default
+  layout D1 and up to d = 10 with layout D2, by up to 0.14 % of the price. In
+  the asymmetric model it leads up to d = 10 with D1 and up to d = 20 with D2,
+  by up to 0.50 %. At
   d = 50 and 100, regressions with 12-18 basis functions that encode the
   payoff's structure are ahead:
   - symmetric: by 0.43 (0.51 % of the price) at d = 100, against D1 (D2 was
@@ -115,7 +115,7 @@ values: [`docs/benchmarks.md`](docs/benchmarks.md).
 
   In evaluation mode both are networks of BCJ's form (8). The headline uses
   D1, as fixed before the runs. Claims about "DOS" are checked against D2
-  where D2 was run: asymmetric at every d, symmetric at d = 20 and 50.
+  where D2 was run: asymmetric at every d, symmetric at d = 10, 20 and 50.
 
 → notes M4.1-M4.3; `src/bermudan/dos.py`.
 
@@ -175,10 +175,16 @@ d. → notes M5.6, M5.7, M5.9.
 </picture>
 
 *Figure 1. L_DOS − L_LSM in % of the price, with 95 % intervals over seeds.
-Left: symmetric, against (c). D2 was run at d = 20, 50 only, with 3 seeds.
+Left: symmetric, against (c). D2 was run at d = 10, 20, 50 only, with 3 seeds.
 Right: asymmetric, against L3. DOS leads at small d in both models.
-Symmetric: D1 falls behind from d = 10 on. Asymmetric: with D1 the lead
-changes between d = 10 and 20, with D2 between d = 20 and 50.*
+Symmetric: the lead changes between d = 5 and 10 with D1, between d = 10
+and 20 with D2. Asymmetric: between d = 10 and 20 with D1, between d = 20
+and 50 with D2.*
+
+- **Layout D2 at d = 10** (block N, seeds 1-3, run on 19 December after a
+  pre-registered prediction, notes M5.14): D2 − (c) = +0.038 [+0.10 %], positive
+  in 3 of 3 seeds (seed-se 0.0006), and D2 − D1 = +0.050. So DOS still leads at
+  d = 10 with D2; at d = 20 it is behind with both layouts (D2 − (c) = −0.151).
 
 - **Against (b)** (symmetric): DOS leads up to d = 10, is level at d = 20
   and behind at d = 50 and 100 (−0.30 / −0.34 %).
@@ -294,9 +300,9 @@ L3 add at most 0.13. My guess is that near the maximum the assets have almost
 equal volatilities, so the problem is nearly symmetric again. The measurement
 agrees in direction; the mechanism is not tested.
 
-This does not make DOS the worse method. DOS (D1) leads at d ≤ 5 in both models,
-and with layout D2 up to d = 20 in the asymmetric one, using no structure
-beyond the payoff. At large d the comparison is a hand-built basis against a
+This does not make DOS the worse method. DOS leads at small d in both models
+(with D1 up to d = 5 symmetric and d = 10 asymmetric, with D2 up to d = 10 and
+d = 20), using no structure beyond the payoff. At large d the comparison is a hand-built basis against a
 generic learner. The only generic regression basis, (a), needs 5,151 functions
 at d = 100, was run only up to d = 20, and was the worst rule there. I would
 use DOS when I cannot write down a small set of features that captures the
@@ -320,10 +326,8 @@ understand yet.
     at d = 50.
   - **The inner bias in the asymmetric case.** It affects only U and the
     gaps; all "A beats B" statements rest on paired lower bounds.
-- **Symmetric d ≤ 10 with D1 only.** D2 was not run there. At d = 10 the
-  order depends on the layout: the prototype had DOS − (c) = −0.012 with D1
-  and +0.035 with D2 (paired, 10 seeds, notes M4.6). "D1 falls behind (c)
-  from d = 10 on" is therefore not a statement about DOS in general.
+- **Symmetric D2 at d = 2, 5** was not run. D1 already leads there, so the
+  statement "DOS leads" does not depend on it.
 - **Statistics.** 5 seeds per point; 3 for symmetric D2; one seed for the
   inner bias at d = 100.
 - **DOS not tuned.** No learning-rate or width search was done; only two
@@ -397,7 +401,7 @@ a factor of 2.
 | P | paper protocol, symmetric, d = 2-100 | `m5.jsonl` | 10-88 min |
 | F | DOS on the fixed LSM training set | `m5.jsonl` | 5-17 min |
 | W | value against CPU time, d = 10, 50 | `m5_w.jsonl` | 17-51 min |
-| B, N | inner bias (d = 100), `batch_norm_io` (d = 20, 50) | `m5_followup.jsonl` | 2.5 h in all |
+| B, N | inner bias (d = 100), `batch_norm_io` (d = 10, 20, 50) | `m5_followup.jsonl` | 2.5 h in all; d = 10: 23 min |
 | A | asymmetric, d = 2-100 | `m5_asym.jsonl` | 8-69 min |
 | A2 | D2 at d = 50, 100, asymmetric | `m5_asym_d2.jsonl` | 35-63 min (6.6 h in all) |
 
@@ -408,7 +412,7 @@ mkdir -p results/rerun
 python tools/m5_runs.py run --blocks A --dims 2 5 10 20 50 --seeds 5 --jobs 4 --heavy 1 --out results/rerun/m5_asym.jsonl
 ```
 
-- **Compute.** All result files together took about 76 task-hours (Apple M4,
+- **Compute.** All result files together took about 77 task-hours (Apple M4,
   16 GB). d = 100 needs about 12 GB per process: run it with `--jobs 1`.
   `--heavy 1` lets one task at a time hold its memory-heavy phase.
 - **Linux.** Install the CPU build of PyTorch first, as the CI does:
@@ -416,13 +420,15 @@ python tools/m5_runs.py run --blocks A --dims 2 5 10 20 50 --seeds 5 --jobs 4 --
 - **Versions.** The numerical packages of the runs (numpy 2.5.5, scipy 1.18.1,
   torch 2.15.0) are those in `requirements-lock.txt`. The file was frozen
   later, so packages the runs do not use (e.g. fonttools) can be newer.
-- **Code version.** The result files were written between 24 and 27 November
-  by earlier versions of this code (frozen copies). The code was refactored
+- **Code version.** Except block N at d = 10, the result files were written
+  between 24 and 27 November by earlier versions of this code (frozen copies). The code was refactored
   on 8 December (notes M5.0), and the batch-1 rows lack some fields
   (`results/README.md`).
   A rerun of block P (d = 2, seed 1) with the published code on Linux x86_64
   reproduced every LSM value bit for bit; DOS differed by 0.0002 in L, as
-  expected on another platform and torch build.
+  expected on another platform and torch build. Block N at d = 10 was run
+  with the published code and the lock versions on the M4; its D1 refit
+  reproduces block P bit for bit in all three seeds.
 - **Long runs.** Start them from a frozen copy:
   `mkdir -p .run/<commit> && git archive HEAD src tools | tar -x -C .run/<commit>`,
   then `PYTHONPATH=.run/<commit>/src python .run/<commit>/tools/m5_runs.py run …`.
@@ -433,17 +439,22 @@ python tools/m5_runs.py run --blocks A --dims 2 5 10 20 50 --seeds 5 --jobs 4 --
 - **Random numbers.** They come from fixed streams. Results are reproducible
   bit for bit on one machine and torch version.
 
-→ notes M5.0-M5.12, [`docs/interface.md`](docs/interface.md) (interface and
+→ notes M5.0-M5.14, [`docs/interface.md`](docs/interface.md) (interface and
 stream convention).
 
 
 ## 10. About this repository
 
 I developed the project locally and published it on 15 December 2026 as a
-few commits grouped by topic.
+few commits grouped by topic. On 18 and 19 December I cleaned the git history
+(references to my development repository removed) and moved the project to a
+new repository.
 
-I wrote the code, the tests and the experiment scripts myself and ran all
-experiments. I used AI assistants to review the code and the text. All results in
+I wrote the library (`src/bermudan/`), the tests and the experiment scripts
+myself and ran all experiments. The figure script `tools/make_figures.py` was
+written with an AI assistant; `tests/test_make_figures.py` checks its figure
+data against the result files. I used AI assistants to review the code and the
+text. All results in
 sections 4-6 come from the files in `results/`.
 
 ## 11. References

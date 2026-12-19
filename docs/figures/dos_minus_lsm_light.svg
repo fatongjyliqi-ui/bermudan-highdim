@@ -1029,6 +1029,9 @@ L -2 -0
     </g>
    </g>
    <g id="LineCollection_2">
+    <path d="M 168.718285 98.963514 
+L 168.718285 97.101115 
+" clip-path="url(#p08435da8d7)" style="fill: none; stroke: #eb6834"/>
     <path d="M 211.223159 164.645723 
 L 211.223159 140.845246 
 " clip-path="url(#p08435da8d7)" style="fill: none; stroke: #eb6834"/>
@@ -1043,12 +1046,14 @@ L -2 -0
 " style="stroke: #eb6834"/>
     </defs>
     <g clip-path="url(#p08435da8d7)">
+     <use xlink:href="#m02659463e2" x="168.718285" y="98.963514" style="fill: #eb6834; stroke: #eb6834"/>
      <use xlink:href="#m02659463e2" x="211.223159" y="164.645723" style="fill: #eb6834; stroke: #eb6834"/>
      <use xlink:href="#m02659463e2" x="267.411547" y="186.339361" style="fill: #eb6834; stroke: #eb6834"/>
     </g>
    </g>
    <g id="line2d_31">
     <g clip-path="url(#p08435da8d7)">
+     <use xlink:href="#m02659463e2" x="168.718285" y="97.101115" style="fill: #eb6834; stroke: #eb6834"/>
      <use xlink:href="#m02659463e2" x="211.223159" y="140.845246" style="fill: #eb6834; stroke: #eb6834"/>
      <use xlink:href="#m02659463e2" x="267.411547" y="168.024251" style="fill: #eb6834; stroke: #eb6834"/>
     </g>
@@ -1084,7 +1089,8 @@ z
     </g>
    </g>
    <g id="line2d_33">
-    <path d="M 211.223159 152.745484 
+    <path d="M 168.718285 98.032314 
+L 211.223159 152.745484 
 L 267.411547 177.181806 
 " clip-path="url(#p08435da8d7)" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #eb6834; stroke-width: 2"/>
     <defs>
@@ -1096,6 +1102,7 @@ z
 " style="stroke: #eb6834; stroke-linejoin: miter"/>
     </defs>
     <g clip-path="url(#p08435da8d7)">
+     <use xlink:href="#m165cdebb5a" x="168.718285" y="98.032314" style="fill: #eb6834; stroke: #eb6834; stroke-linejoin: miter"/>
      <use xlink:href="#m165cdebb5a" x="211.223159" y="152.745484" style="fill: #eb6834; stroke: #eb6834; stroke-linejoin: miter"/>
      <use xlink:href="#m165cdebb5a" x="267.411547" y="177.181806" style="fill: #eb6834; stroke: #eb6834; stroke-linejoin: miter"/>
     </g>
@@ -1377,7 +1384,7 @@ L 79.222109 191.585781
      </g>
     </g>
     <g id="text_18">
-     <!-- DOS D2 (d = 20, 50) -->
+     <!-- DOS D2 (d = 10, 20, 50) -->
      <g style="fill: #0b0b0b" transform="translate(86.422109 194.735781) scale(0.09 -0.09)">
       <defs>
        <path id="DejaVuSans-20" d="M 678 2906 
@@ -1406,13 +1413,17 @@ z
       <use xlink:href="#DejaVuSans-3" transform="translate(525.890625 0)"/>
       <use xlink:href="#DejaVuSans-20" transform="translate(557.671875 0)"/>
       <use xlink:href="#DejaVuSans-3" transform="translate(641.46875 0)"/>
-      <use xlink:href="#DejaVuSans-15" transform="translate(673.25 0)"/>
+      <use xlink:href="#DejaVuSans-14" transform="translate(673.25 0)"/>
       <use xlink:href="#DejaVuSans-13" transform="translate(736.875 0)"/>
       <use xlink:href="#DejaVuSans-f" transform="translate(800.5 0)"/>
       <use xlink:href="#DejaVuSans-3" transform="translate(832.28125 0)"/>
-      <use xlink:href="#DejaVuSans-18" transform="translate(864.0625 0)"/>
+      <use xlink:href="#DejaVuSans-15" transform="translate(864.0625 0)"/>
       <use xlink:href="#DejaVuSans-13" transform="translate(927.6875 0)"/>
-      <use xlink:href="#DejaVuSans-c" transform="translate(991.3125 0)"/>
+      <use xlink:href="#DejaVuSans-f" transform="translate(991.3125 0)"/>
+      <use xlink:href="#DejaVuSans-3" transform="translate(1023.09375 0)"/>
+      <use xlink:href="#DejaVuSans-18" transform="translate(1054.875 0)"/>
+      <use xlink:href="#DejaVuSans-13" transform="translate(1118.5 0)"/>
+      <use xlink:href="#DejaVuSans-c" transform="translate(1182.125 0)"/>
      </g>
     </g>
    </g>

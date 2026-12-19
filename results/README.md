@@ -8,7 +8,7 @@ All values are time-0 prices. Times are in seconds.
 |------|---------|---------|
 | `m5.jsonl` | Block P (paper protocol, symmetric, d = 2-100), F (DOS on the fixed LSM training set), R (reference reruns), L3 (check at d = 10) | README 4.1, 4.3, 5; notes M5.6-M5.9 |
 | `m5_w.jsonl` | Block W (value against CPU time, d = 10, 50) | README 4.4, Figure 3; notes M5.7 |
-| `m5_followup.jsonl` | Block B (inner bias, d = 100, seed 1), N (layout D2, symmetric, d = 20, 50, 3 seeds) | README 4.1, 4.3; notes M5.11 |
+| `m5_followup.jsonl` | Block B (inner bias, d = 100, seed 1), N (layout D2, symmetric, d = 10, 20, 50, 3 seeds; d = 10 added on 19 December) | README 4.1, 4.3; notes M5.11, M5.14 |
 | `m5_asym.jsonl` | Block A (asymmetric, D1 at every d, D2 at d ≤ 20) | README 4.2; notes M5.12 |
 | `m5_asym_d2.jsonl` | Block A2 (asymmetric, D2 at d = 50, 100) | README 4.2; notes M5.12 |
 | `m5_probe.jsonl` | Timing and memory probe | notes M5.1 |
@@ -50,6 +50,6 @@ rows of `m5_probe.jsonl` only times and, in one row, `max_rss_gb`.
 
 ## Compute
 
-About 76 task-hours in total (sum of `t_total`), run between 24 and 27
-November 2026 on an Apple M4 with 16 GB. d = 100 needs about 12 GB per
+About 77 task-hours in total (sum of `t_total`), run between 24 and 27
+November 2026 (block N at d = 10: 19 December 2026, 3 × 23 min) on an Apple M4 with 16 GB. d = 100 needs about 12 GB per
 process.

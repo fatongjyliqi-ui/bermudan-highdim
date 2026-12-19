@@ -146,8 +146,8 @@ def figure_data(results: Path) -> dict:
 
 # --------------------------------------------------------------------------- plotting
 
-# Reference palette of the dataviz method, first six slots in their fixed order (validated
-# there for adjacent pairs in both modes); colour follows the rule, not its rank.
+# Six colours in a fixed order, chosen for contrast between neighbours in light and dark
+# mode; each rule keeps its colour whatever its rank.
 THEMES = {
     "light": dict(surface="#fcfcfb", text="#0b0b0b", muted="#52514e",
                   series=["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300"]),
