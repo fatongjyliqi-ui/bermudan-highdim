@@ -199,3 +199,15 @@ d ≤ 5 and 0.1 + i/(2d) for d > 5; d = 2, 5, 10, 20, 50, 100, 5 seeds; LSM (b),
 - **Reading rule (same as for D2 − L3, 2026-11-26):** "D2 beats (b)" iff
   D2 − (b) > 0 by at least 2 seed-se and in at least 4 of 5 seeds; "(b) beats
   D2" in the mirrored case; otherwise "no clear order".
+
+## 2026-12-19: D2 in the symmetric case at d = 10, before the run
+
+- **Question:** Does the symmetric order at d = 10 depend on the layout?
+  D1 − (c) = −0.015 (5 of 5 seeds, block P); D2 was not run at d ≤ 10.
+- **Run:** block N at d = 10, seeds 1-3, same protocol as at d = 20, 50
+  (`results/rerun/m5_n10.jsonl`). D1 must reproduce block P bit for bit.
+- **Prediction:** D2 − D1 ≈ +0.04 to +0.05 (prototype +0.047; +0.043 at
+  d = 20 here), so D2 − (c) ≈ +0.03 > 0.
+- **Reading rule:** "D2 beats (c)" iff D2 − (c) > 0 by at least 2 seed-se and
+  in 3 of 3 seeds; "(c) beats D2" in the mirrored case; otherwise "no clear
+  order".
